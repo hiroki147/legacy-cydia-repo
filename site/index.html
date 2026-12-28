@@ -53,7 +53,7 @@
         <div class="eyebrow">Cydia / Sileo Repository</div>
         <h1>パッケージ一覧</h1>
         <p class="intro">このリポジトリで公開中のパッケージを閲覧・検索して、deb ファイルをダウンロードできます。</p>
-        <p class="source">リポジトリ URL: <a href="https://hiroki147.github.io/apt-repo-template/">https://hiroki147.github.io/apt-repo-template/</a></p>
+        <p class="source">リポジトリ URL: <a id="repository-url" href="./">このリポジトリ</a></p>
       </header>
       <section aria-label="パッケージ">
         <div class="toolbar">
@@ -70,6 +70,10 @@
       const searchElement = document.querySelector("#search");
       const statusElement = document.querySelector("#status");
       const countElement = document.querySelector("#count");
+      const repositoryUrlElement = document.querySelector("#repository-url");
+      const repositoryUrl = new URL("./", window.location.href).href;
+      repositoryUrlElement.href = repositoryUrl;
+      repositoryUrlElement.textContent = repositoryUrl;
       let packages = [];
 
       function parsePackages(contents) {
